@@ -2,6 +2,8 @@
 
 A dependency-free TypeScript date picker for Gregorian (AD) and Bikram Sambat (BS). Both calendars use the same responsive popover, year and month selectors, Today button, and keyboard controls.
 
+[Try the live demo](https://thapamanish.github.io/bs-ad-datepicker/demo/)
+
 ## Install and run
 
 Build a local package with `npm ci && npm pack`, then install the tarball in your app.
