@@ -1,4 +1,9 @@
-/** BS month lengths indexed by year, in Baishakh–Chaitra order. See README for data sources. */
+/**
+ * BS month lengths by year, in Baishakh–Chaitra order.
+ * BS 2000 uses Miti's month reference. BS 2001–2083 is adapted from मिति
+ * (Yarsa Himalaya), CC BY 4.0. BS 2084 onward uses Hamro Calendar projections.
+ * See README for source links and coverage.
+ */
 const monthLengths: Record<number, readonly number[]> = {
   2000: [30, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
   2001: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],

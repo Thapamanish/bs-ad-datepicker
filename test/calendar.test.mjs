@@ -59,6 +59,28 @@ test("the entire range round-trips without gaps, from a known anchor", () => {
   }
 });
 
+test("each BS New Year matches the published Gregorian start date", () => {
+  // April day numbers from the Miti month reference, the मिति annual catalogue,
+  // and Hamro Calendar's projected month grids. See README for the source ranges.
+  const aprilDays = [
+    14, 13, 13, 13, 14, 13, 13, 13, 14, 13, // BS 2000–2009
+    13, 13, 14, 13, 13, 13, 14, 13, 13, 13, // BS 2010–2019
+    14, 13, 13, 13, 14, 13, 13, 14, 14, 13, // BS 2020–2029
+    13, 14, 14, 13, 13, 14, 14, 13, 13, 14, // BS 2030–2039
+    14, 13, 13, 14, 14, 13, 13, 14, 14, 13, // BS 2040–2049
+    13, 14, 14, 13, 13, 14, 14, 13, 14, 14, // BS 2050–2059
+    14, 13, 14, 14, 14, 13, 14, 14, 14, 13, // BS 2060–2069
+    14, 14, 14, 13, 14, 14, 14, 13, 14, 14, // BS 2070–2079
+    14, 13, 14, 14, 14, 14, 14, 14, 14, 14, // BS 2080–2089
+    14, 14, 14, 14, 14, 14, 14, 14, 14, 14, // BS 2090–2099
+    14, // BS 2100
+  ];
+  aprilDays.forEach((day, index) => {
+    const year = 2000 + index;
+    assert.deepEqual(bsToAd({ year, month: 1, day: 1 }), { year: year - 57, month: 4, day }, `BS ${year}`);
+  });
+});
+
 test("programmatic values and existing selections clamp to inclusive limits", () => {
   const bounds = boundsFor(engine, "ad", "2024-02-05", "2024-02-23");
   const earlier = engine.dayNumber("2024-02-01", "ad");
