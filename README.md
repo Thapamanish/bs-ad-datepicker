@@ -2,9 +2,9 @@
 
 Pick and convert dates between Bikram Sambat (BS) and Gregorian (AD) with one keyboard-accessible calendar. Built in TypeScript with zero runtime dependencies.
 
-[Open the live demo](https://thapamanish.github.io/bs-ad-datepicker/demo/)
+[Open the live demo](https://thapamanish.github.io/bs-ad-datepicker/demo/) · [Add the picker to an app](#quick-start) · [Convert dates without a picker](#convert-dates-without-a-picker)
 
-[![Date picker demo showing the Gregorian calendar open beside the Bikram Sambat field and its equivalent date](docs/demo.webp)](https://thapamanish.github.io/bs-ad-datepicker/demo/)
+[![Gregorian calendar open beside a Bikram Sambat field showing the equivalent date](https://raw.githubusercontent.com/Thapamanish/bs-ad-datepicker/main/docs/demo.webp)](https://thapamanish.github.io/bs-ad-datepicker/demo/)
 
 - Jump straight to a year or month, select Today, or enter a date in `YYYY-MM-DD` format.
 - Switch calendars and keep the same selected day. Each change includes the equivalent date.
@@ -12,11 +12,20 @@ Pick and convert dates between Bikram Sambat (BS) and Gregorian (AD) with one ke
 
 ## Quick start
 
-From the repository, run `npm ci && npm pack`. Install the tarball in your application.
+Use Node.js and npm. CI uses Node.js 24. From a checkout of this repository, build a package tarball.
+
+```sh
+npm ci
+npm pack
+```
+
+In your application, install the tarball using the filename reported by `npm pack`.
 
 ```sh
 npm install /path/to/bs-ad-datepicker-0.1.0.tgz
 ```
+
+To try the picker locally first, run `npm run demo` in the checkout and open [the local demo](http://127.0.0.1:4173/demo/). The demo server uses Python 3.
 
 Add a container such as `<div id="birth-date"></div>`. In Astro or another framework, run this code on the client after the container mounts.
 
@@ -52,7 +61,18 @@ A committed value has `calendar`, `year`, `month`, `day`, `iso`, and an `equival
 <nepal-date-picker calendar="bs" value="2083-08-21" locale="ne"></nepal-date-picker>
 ```
 
-Import the stylesheet and call `defineNepalDatePicker()` from a client module. Listen for the bubbling `change` event and read its structured value from `event.detail`. The element reflects the active ISO date in its `value` attribute. Use `locale: "ne"` in the vanilla API for the same Devanagari labels.
+Register the element in your client module.
+
+```ts
+import { defineNepalDatePicker } from "bs-ad-datepicker";
+import "bs-ad-datepicker/styles.css";
+
+defineNepalDatePicker();
+```
+
+Listen for the bubbling `change` event and read its structured value from `event.detail`. The element reflects the active ISO date in its `value` attribute. Use `locale: "ne"` in the vanilla API for the same Devanagari labels.
+
+<img width="370" alt="Bikram Sambat calendar with Nepali month and weekday labels in dark mode" src="https://raw.githubusercontent.com/Thapamanish/bs-ad-datepicker/main/docs/nepali-labels.jpg">
 
 ## Theming
 
@@ -74,7 +94,16 @@ The bundled table covers BS 2000–2099 and the first day of BS 2100, correspond
 - **BS 2001–2083** uses month lengths transcribed from published Nepali calendars by मिति (Yarsa Himalaya), adapted into a TypeScript lookup table under CC BY 4.0. [मिति source catalogue](https://miti.yarsahimalaya.com/source) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **BS 2084 onward** uses projected month lengths reconstructed from Hamro Calendar’s public month grids. These projections may change when the Nepal Panchanga Nirnayak Bikash Samiti publishes the corresponding calendar. [First projected year](https://hamrocalendar.com/en/2084/baishakh) · [Last projected year](https://hamrocalendar.com/en/2099/chaitra) · [Calendar authority](https://www.nepalpanchanga.com/)
 
-For date conversion without the picker, import `adToBs(date)`, `bsToAd(date)`, `getMonthLength(calendar, year, month)`, or `BS_MONTH_LENGTHS` from `bs-ad-datepicker/calendar`. The conversion functions accept ISO strings or `{ year, month, day }` and return 1-indexed date parts.
+## Convert dates without a picker
+
+```ts
+import { adToBs, bsToAd } from "bs-ad-datepicker/calendar";
+
+adToBs("2026-12-07"); // { year: 2083, month: 8, day: 21 }
+bsToAd("2083-08-21"); // { year: 2026, month: 12, day: 7 }
+```
+
+These functions accept ISO strings or `{ year, month, day }` objects and return date parts with 1-indexed months and days. The calendar module also exports `getMonthLength(calendar, year, month)` and `BS_MONTH_LENGTHS`.
 
 To use your own calendar data, pass `adapters: { getMonthLength, adToBs, bsToAd }`. The two converters accept and return date parts and must agree with the month lengths. Supply `adRange: { min, max }` if your adapters cover a different range. A standalone month-length override rebuilds the default converters from the BS 2000 anchor and needs month lengths for the full built-in range.
 
