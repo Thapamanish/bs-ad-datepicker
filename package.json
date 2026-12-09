@@ -1,0 +1,23 @@
+{
+  "name": "bs-ad-datepicker",
+  "version": "0.1.0",
+  "description": "A standalone Bikram Sambat and Gregorian date picker",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./calendar": { "types": "./dist/calendar.d.ts", "import": "./dist/calendar.js" },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": ["dist"],
+  "sideEffects": ["**/*.css"],
+  "scripts": {
+    "build": "tsc && node -e \"require('node:fs').copyFileSync('src/styles.css', 'dist/styles.css')\"",
+    "test": "npm run build && node --test",
+    "demo": "npm run build && python3 -m http.server 4173 --bind 127.0.0.1",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

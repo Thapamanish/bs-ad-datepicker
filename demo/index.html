@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AD / BS Date Picker</title>
+  <link rel="stylesheet" href="../dist/styles.css">
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <main class="playground">
+    <header class="masthead">
+      <div class="intro">
+        <h1>AD / BS Date Picker</h1>
+        <p>Pick a date in either calendar and see its equivalent as you type or select.</p>
+      </div>
+      <button class="theme-button" type="button" id="theme" aria-pressed="false">Dark mode</button>
+    </header>
+
+    <div class="pickers">
+      <section class="panel" aria-labelledby="switchable-heading">
+        <div class="panel-heading">
+          <h2 id="switchable-heading">Switchable picker</h2>
+          <div class="mode" role="group" aria-label="Switchable picker calendar">
+            <button type="button" data-calendar="ad" aria-pressed="true">AD</button>
+            <button type="button" data-calendar="bs" aria-pressed="false">BS</button>
+          </div>
+        </div>
+        <div id="switchable"></div>
+        <div class="equivalent" id="switchable-output" aria-live="polite"></div>
+      </section>
+      <section class="panel" aria-labelledby="nepali-heading">
+        <div class="panel-heading">
+          <h2 id="nepali-heading">Nepali labels</h2>
+        </div>
+        <nepal-date-picker id="nepali" calendar="bs" value="2083-08-21" locale="ne"></nepal-date-picker>
+        <div class="equivalent" id="nepali-output" aria-live="polite"></div>
+      </section>
+    </div>
+    <p class="keyboard-tip">Use <kbd>↓</kbd> from the date field to open the calendar, arrow keys to move, and <kbd>Esc</kbd> to close.</p>
+  </main>
+</body>
+</html>
